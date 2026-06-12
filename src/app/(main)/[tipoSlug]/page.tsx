@@ -42,20 +42,20 @@ export default async function TipoPage({
 
   return (
     <div className="flex flex-col flex-1">
-      <section className="w-full bg-muted py-16">
-        <div className="mx-auto max-w-6xl px-4">
+      <section className="relative w-full bg-gradient-to-r from-black/85 via-black/75 to-primary/40 min-h-[40vh] flex items-center">
+        <div className="mx-auto w-full max-w-7xl px-4 md:px-6 lg:px-8">
           <BreadcrumbNav items={[
             { label: 'Inicio', href: '/' },
             { label: tipo.nombre },
           ]} />
-          <h1 className="mt-4 text-4xl font-bold tracking-tight">{tipo.nombre}</h1>
-          <p className="mt-2 text-lg text-muted-foreground">
+          <h1 className="font-heading mt-4 text-4xl font-bold tracking-tight text-white">{tipo.nombre}</h1>
+          <p className="mt-2 text-lg text-white/80">
             {programas.length} programa{programas.length !== 1 ? 's' : ''} disponible{programas.length !== 1 ? 's' : ''}
           </p>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl flex-1 px-4 py-12">
+      <section className="mx-auto w-full max-w-7xl flex-1 px-4 md:px-6 lg:px-8 py-16">
         <ProgramaGrid
           programas={programas}
           tipoSlug={tipoSlug}

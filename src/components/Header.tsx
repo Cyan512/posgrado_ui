@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { HeaderSearch } from '@/src/components/HeaderSearch';
+import { Button } from '@/src/components/ui/button';
 
 const links = [
   { label: 'Maestría', href: '/maestria' },
@@ -39,6 +40,10 @@ export function Header() {
         </nav>
 
         <HeaderSearch />
+
+        <Button asChild size="sm" className="hidden md:inline-flex">
+          <Link href="/comunicados">Admisión</Link>
+        </Button>
       </div>
     </header>
   );

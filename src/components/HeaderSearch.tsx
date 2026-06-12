@@ -82,8 +82,8 @@ export function HeaderSearch() {
             <div className="max-h-80 overflow-y-auto p-2">
               {filtrados.programas.length > 0 && (
                 <div>
-                  <p className="px-2 py-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Programas
+                    <p className="px-2 py-1 text-xs font-bold tracking-widest uppercase text-accent">
+                      Programas
                   </p>
                   {filtrados.programas.map(p => (
                     <Link
@@ -100,8 +100,8 @@ export function HeaderSearch() {
 
               {filtrados.comunicados.length > 0 && (
                 <div className="mt-1 border-t pt-1">
-                  <p className="px-2 py-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                    Comunicados
+                    <p className="px-2 py-1 text-xs font-bold tracking-widest uppercase text-accent">
+                      Comunicados
                   </p>
                   {filtrados.comunicados.map(c => (
                     <Link

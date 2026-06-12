@@ -88,7 +88,7 @@ export function ProgramaGrid({ programas, tipoSlug, tipoNombre, facultadMap }: P
             <Link
               key={programa.id}
               href={`/${tipoSlug}/${programa.slug}`}
-              className="group flex flex-col overflow-hidden rounded-xl border bg-card transition hover:shadow-lg"
+              className="group flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all duration-300 hover:shadow-lg"
             >
               <div className="flex aspect-[16/9] items-center justify-center bg-muted">
                 {programa.imagen ? (
@@ -104,7 +104,7 @@ export function ProgramaGrid({ programas, tipoSlug, tipoNombre, facultadMap }: P
               </div>
 
               <div className="flex flex-1 flex-col gap-2 p-5">
-                <h2 className="text-lg font-semibold leading-snug group-hover:text-primary">
+                <h2 className="font-heading text-lg font-semibold leading-snug group-hover:text-primary">
                   {programa.nombre}
                 </h2>
 
@@ -112,10 +112,10 @@ export function ProgramaGrid({ programas, tipoSlug, tipoNombre, facultadMap }: P
                   {facultadMap.get(programa.facultad_id) ?? 'Sin facultad'}
                 </p>
 
-                <p className="text-xs text-muted-foreground">{programa.modalidad}</p>
+                <p className="text-xs font-bold tracking-widest uppercase text-accent">{programa.modalidad}</p>
 
                 {programa.convocatoria && (
-                  <span className="mt-auto w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                  <span className="mt-auto w-fit text-xs font-bold tracking-widest uppercase text-accent">
                     Convocatoria abierta
                   </span>
                 )}

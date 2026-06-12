@@ -60,11 +60,11 @@ export function ComunicadosList({ comunicados }: Props) {
             <Link
               key={comunicado.id}
               href={`/comunicados/${comunicado.slug}`}
-              className="block rounded-xl border bg-card p-5 transition hover:shadow-md"
+              className="block rounded-xl border bg-card p-5 transition-all duration-300 hover:shadow-lg"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
-                  <h2 className="text-lg font-semibold leading-snug group-hover:text-primary">
+                  <h2 className="font-heading text-lg font-semibold leading-snug group-hover:text-primary">
                     {comunicado.titulo}
                   </h2>
                   <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
@@ -72,7 +72,7 @@ export function ComunicadosList({ comunicados }: Props) {
                   </p>
                   <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
                     <span>{comunicado.fecha_publicacion}</span>
-                    <span className="rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary">
+                    <span className="text-xs font-bold tracking-widest uppercase text-accent">
                       {comunicado.tipo}
                     </span>
                   </div>
