@@ -1,7 +1,22 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { tipoProgramaService, programaService, facultadService } from '@/src/services';
 import { ProgramaGrid } from '@/src/components/ProgramaGrid';
 import { BreadcrumbNav } from '@/src/components/BreadcrumbNav';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ tipoSlug: string }>;
+}): Promise<Metadata> {
+  const { tipoSlug } = await params;
+  const tipo = await tipoProgramaService.getBySlug(tipoSlug);
+  if (!tipo) return { title: 'No encontrado' };
+  return {
+    title: `${tipo.nombre} | Posgrado`,
+    description: `Programas de ${tipo.nombre} disponibles en Posgrado.`,
+  };
+}
 
 export async function generateStaticParams() {
   const tipos = await tipoProgramaService.getAll();

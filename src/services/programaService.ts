@@ -1,49 +1,35 @@
-import { mockProgramas, mockProgramasCurso, mockCursos } from '@/src/data/mockData';
+import { MockProgramaRepository, MockTipoProgramaRepository } from '@/src/repositories';
 import type { Programa, Curso } from '@/src/models';
 
+const programaRepo = new MockProgramaRepository();
+const tipoRepo = new MockTipoProgramaRepository();
 const delay = (ms = 80) => new Promise(resolve => setTimeout(resolve, ms));
 
 export async function getAll(): Promise<Programa[]> {
   await delay();
-  return mockProgramas;
+  return programaRepo.getAll();
 }
 
 export async function getBySlug(slug: string): Promise<Programa | undefined> {
   await delay();
-  return mockProgramas.find(p => p.slug === slug);
+  return programaRepo.getBySlug(slug);
 }
 
 export async function getByTipoSlug(tipoSlug: string): Promise<Programa[]> {
   await delay();
-
-  const tipoSlugMap: Record<string, number> = {
-    maestria: 1,
-    doctorado: 2,
-    'residentado-medico': 3,
-    'segundas-especialidades': 4,
-  };
-
-  const tipoProgramaId = tipoSlugMap[tipoSlug];
-  if (!tipoProgramaId) return [];
-
-  return mockProgramas.filter(p => p.tipo_programa_id === tipoProgramaId);
+  const tipo = await tipoRepo.getBySlug(tipoSlug);
+  if (!tipo) return [];
+  return programaRepo.getByTipoId(tipo.id);
 }
 
 export async function getByFacultadId(facultadId: number): Promise<Programa[]> {
   await delay();
-  return mockProgramas.filter(p => p.facultad_id === facultadId);
+  return programaRepo.getByFacultadId(facultadId);
 }
 
-export async function getCursosBySlug(slug: string): Promise<(Curso & { programaCurso: typeof mockProgramasCurso[number] })[]> {
+export async function getCursosBySlug(slug: string): Promise<(Curso & { programaCurso: { semestre: string; costo_matricula: number; numero_matriculas: number; costo_cuota: number; numero_cuotas: number } })[]> {
   await delay();
-
-  const programa = mockProgramas.find(p => p.slug === slug);
+  const programa = await programaRepo.getBySlug(slug);
   if (!programa) return [];
-
-  const relaciones = mockProgramasCurso.filter(pc => pc.programa_id === programa.id);
-
-  return relaciones.map(rel => {
-    const curso = mockCursos.find(c => c.id === rel.curso_id)!;
-    return { ...curso, programaCurso: rel };
-  });
+  return programaRepo.getCursosByProgramaId(programa.id);
 }

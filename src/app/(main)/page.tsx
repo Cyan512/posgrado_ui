@@ -1,5 +1,10 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { tipoProgramaService, programaService, comunicadoService } from '@/src/services';
+
+export const metadata: Metadata = {
+  title: 'Inicio | Posgrado',
+};
 
 export default async function Home() {
   const [tipos, programas, recientes] = await Promise.all([

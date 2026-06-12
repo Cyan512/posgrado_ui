@@ -1,6 +1,12 @@
+import type { Metadata } from 'next';
 import { comunicadoService } from '@/src/services';
 import { BreadcrumbNav } from '@/src/components/BreadcrumbNav';
 import { ComunicadosList } from '@/src/components/ComunicadosList';
+
+export const metadata: Metadata = {
+  title: 'Comunicados | Posgrado',
+  description: 'Comunicados oficiales de la Escuela de Posgrado.',
+};
 
 export default async function ComunicadosPage() {
   const comunicados = await comunicadoService.getAll();

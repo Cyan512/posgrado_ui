@@ -1,6 +1,21 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { programaService, facultadService, tipoProgramaService } from '@/src/services';
 import { ProgramaTabs } from '@/src/components/ProgramaTabs';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ tipoSlug: string; slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const programa = await programaService.getBySlug(slug);
+  if (!programa) return { title: 'No encontrado' };
+  return {
+    title: `${programa.nombre} | Posgrado`,
+    description: programa.objetivo_general ?? undefined,
+  };
+}
 
 export default async function ProgramaPage({
   params,
