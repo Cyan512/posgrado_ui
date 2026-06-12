@@ -57,6 +57,7 @@ export const mockProgramas: Programa[] = [
     perfil_egresado: 'El egresado estará capacitado para dirigir equipos de desarrollo, diseñar soluciones tecnológicas innovadoras y gestionar proyectos de software de alta complejidad.',
     facultad_id: 1,
     tipo_programa_id: 1,
+    modalidad: 'Virtual',
   },
   {
     id: 2,
@@ -69,6 +70,7 @@ export const mockProgramas: Programa[] = [
     perfil_egresado: 'El egresado podrá desempeñarse como científico de datos, analista senior o consultor en inteligencia de negocios.',
     facultad_id: 1,
     tipo_programa_id: 1,
+    modalidad: 'Virtual',
   },
   {
     id: 3,
@@ -81,6 +83,7 @@ export const mockProgramas: Programa[] = [
     perfil_egresado: 'El egresado estará preparado para liderar investigación académica y aplicada en universidades, centros de investigación y la industria.',
     facultad_id: 1,
     tipo_programa_id: 2,
+    modalidad: 'Presencial',
   },
   {
     id: 4,
@@ -93,6 +96,7 @@ export const mockProgramas: Programa[] = [
     perfil_egresado: 'El egresado será un líder empresarial capaz de dirigir organizaciones con visión estratégica, ética y responsabilidad social.',
     facultad_id: 2,
     tipo_programa_id: 1,
+    modalidad: 'Semipresencial',
   },
   {
     id: 5,
@@ -105,6 +109,7 @@ export const mockProgramas: Programa[] = [
     perfil_egresado: 'El egresado podrá desempeñarse como gerente de marketing, director comercial o consultor en estrategias de mercado.',
     facultad_id: 2,
     tipo_programa_id: 1,
+    modalidad: 'Virtual',
   },
   {
     id: 6,
@@ -117,6 +122,7 @@ export const mockProgramas: Programa[] = [
     perfil_egresado: 'El egresado será un médico cirujano especialista capaz de desempeñarse en hospitales de alta complejidad, liderar equipos quirúrgicos y realizar investigación clínica.',
     facultad_id: 3,
     tipo_programa_id: 3,
+    modalidad: 'Presencial',
   },
   {
     id: 7,
@@ -129,6 +135,7 @@ export const mockProgramas: Programa[] = [
     perfil_egresado: 'El egresado podrá trabajar en ministerios de salud, organismos internacionales, hospitales y centros de investigación.',
     facultad_id: 3,
     tipo_programa_id: 1,
+    modalidad: 'Virtual',
   },
   {
     id: 8,
@@ -141,6 +148,7 @@ export const mockProgramas: Programa[] = [
     perfil_egresado: 'El egresado estará capacitado para dirigir hospitales, clínicas y centros de salud públicos y privados.',
     facultad_id: 3,
     tipo_programa_id: 4,
+    modalidad: 'Semipresencial',
   },
   {
     id: 9,
@@ -153,6 +161,7 @@ export const mockProgramas: Programa[] = [
     perfil_egresado: 'El egresado podrá desempeñarse como asesor legal corporativo, consultor en compliance o director jurídico.',
     facultad_id: 4,
     tipo_programa_id: 1,
+    modalidad: 'Semipresencial',
   },
   {
     id: 10,
@@ -165,6 +174,7 @@ export const mockProgramas: Programa[] = [
     perfil_egresado: 'El egresado estará capacitado para ejercer la docencia universitaria con excelencia pedagógica y liderar procesos de innovación educativa.',
     facultad_id: 5,
     tipo_programa_id: 1,
+    modalidad: 'Virtual',
   },
 ];
 

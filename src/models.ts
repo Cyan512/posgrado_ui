@@ -41,6 +41,7 @@ export interface Programa {
     perfil_egresado?: string | null;
     facultad_id: number;
     tipo_programa_id: number;
+    modalidad: string;
 }
 
 // ======================
