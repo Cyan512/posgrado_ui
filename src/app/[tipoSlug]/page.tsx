@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { tipoProgramaService, programaService, facultadService } from '@/src/services';
 import { ProgramaGrid } from '@/src/components/ProgramaGrid';
+import { BreadcrumbNav } from '@/src/components/BreadcrumbNav';
 
 export async function generateStaticParams() {
   const tipos = await tipoProgramaService.getAll();
@@ -28,7 +29,11 @@ export default async function TipoPage({
     <div className="flex flex-col flex-1">
       <section className="w-full bg-muted py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h1 className="text-4xl font-bold tracking-tight">{tipo.nombre}</h1>
+          <BreadcrumbNav items={[
+            { label: 'Inicio', href: '/' },
+            { label: tipo.nombre },
+          ]} />
+          <h1 className="mt-4 text-4xl font-bold tracking-tight">{tipo.nombre}</h1>
           <p className="mt-2 text-lg text-muted-foreground">
             {programas.length} programa{programas.length !== 1 ? 's' : ''} disponible{programas.length !== 1 ? 's' : ''}
           </p>
