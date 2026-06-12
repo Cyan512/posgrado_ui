@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import type { Programa } from '@/src/models';
+import { FiltrosSection } from '@/src/components/FiltrosSection';
 
 interface Props {
   programas: Programa[];
@@ -42,41 +43,16 @@ export function ProgramaGrid({ programas, tipoSlug, tipoNombre, facultadMap }: P
 
   return (
     <>
-      <div className="mb-8 flex flex-wrap gap-4">
-        <input
-          type="text"
-          placeholder="Buscar programa..."
-          value={busqueda}
-          onChange={e => setBusqueda(e.target.value)}
-          className="h-9 flex-1 rounded-lg border bg-background px-3 text-sm outline-none ring-0 transition focus:border-ring focus:ring-3 focus:ring-ring/20 min-w-[200px]"
-        />
-
-        <select
-          value={facultadFiltro}
-          onChange={e => setFacultadFiltro(e.target.value)}
-          className="h-9 rounded-lg border bg-background px-3 text-sm outline-none ring-0 transition focus:border-ring focus:ring-3 focus:ring-ring/20"
-        >
-          <option value="">Todas las facultades</option>
-          {facultades.map(f => (
-            <option key={f.id} value={f.id}>
-              {f.nombre}
-            </option>
-          ))}
-        </select>
-
-        <select
-          value={modalidadFiltro}
-          onChange={e => setModalidadFiltro(e.target.value)}
-          className="h-9 rounded-lg border bg-background px-3 text-sm outline-none ring-0 transition focus:border-ring focus:ring-3 focus:ring-ring/20"
-        >
-          <option value="">Todas las modalidades</option>
-          {modalidades.map(m => (
-            <option key={m} value={m}>
-              {m}
-            </option>
-          ))}
-        </select>
-      </div>
+      <FiltrosSection
+        busqueda={busqueda}
+        onBusquedaChange={setBusqueda}
+        facultadFiltro={facultadFiltro}
+        onFacultadChange={setFacultadFiltro}
+        modalidadFiltro={modalidadFiltro}
+        onModalidadChange={setModalidadFiltro}
+        facultades={facultades}
+        modalidades={modalidades}
+      />
 
       {filtrados.length === 0 ? (
         <p className="py-12 text-center text-muted-foreground">

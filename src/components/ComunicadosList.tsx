@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { SearchIcon } from 'lucide-react';
 import type { Comunicado } from '@/src/models';
 
 interface Props {
@@ -17,6 +18,8 @@ export function ComunicadosList({ comunicados }: Props) {
     [comunicados]
   );
 
+  const inputClasses = "h-9 rounded-lg border bg-background px-3 text-sm outline-none ring-0 transition focus:border-ring focus:ring-3 focus:ring-ring/20";
+
   const filtrados = useMemo(
     () =>
       comunicados.filter(c => {
@@ -30,18 +33,21 @@ export function ComunicadosList({ comunicados }: Props) {
   return (
     <>
       <div className="mb-8 flex flex-wrap gap-4">
-        <input
-          type="text"
-          placeholder="Buscar comunicado..."
-          value={busqueda}
-          onChange={e => setBusqueda(e.target.value)}
-          className="h-9 flex-1 rounded-lg border bg-background px-3 text-sm outline-none ring-0 transition focus:border-ring focus:ring-3 focus:ring-ring/20 min-w-[200px]"
-        />
+        <div className="relative flex-1 min-w-[200px]">
+          <SearchIcon className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="text"
+            placeholder="Buscar comunicado..."
+            value={busqueda}
+            onChange={e => setBusqueda(e.target.value)}
+            className={`${inputClasses} w-full pl-8`}
+          />
+        </div>
 
         <select
           value={tipoFiltro}
           onChange={e => setTipoFiltro(e.target.value)}
-          className="h-9 rounded-lg border bg-background px-3 text-sm outline-none ring-0 transition focus:border-ring focus:ring-3 focus:ring-ring/20"
+          className={inputClasses}
         >
           <option value="">Todos los tipos</option>
           {tipos.map(t => (
