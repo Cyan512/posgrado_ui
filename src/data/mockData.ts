@@ -58,6 +58,7 @@ export const mockProgramas: Programa[] = [
     facultad_id: 1,
     tipo_programa_id: 1,
     modalidad: 'Virtual',
+    lineas_investigacion: 'Ingeniería de software.\nInteligencia artificial.\nArquitecturas de software.\nMetodologías ágiles.',
   },
   {
     id: 2,
@@ -71,6 +72,7 @@ export const mockProgramas: Programa[] = [
     facultad_id: 1,
     tipo_programa_id: 1,
     modalidad: 'Virtual',
+    lineas_investigacion: 'Machine learning y deep learning.\nBig data y analítica.\nModelos predictivos.\nVisualización de datos.',
   },
   {
     id: 3,
@@ -84,6 +86,7 @@ export const mockProgramas: Programa[] = [
     facultad_id: 1,
     tipo_programa_id: 2,
     modalidad: 'Presencial',
+    lineas_investigacion: 'Investigación en ingeniería.\nInnovación tecnológica.\nSostenibilidad y energía.\nAutomatización y robótica.',
   },
   {
     id: 4,
@@ -97,6 +100,7 @@ export const mockProgramas: Programa[] = [
     facultad_id: 2,
     tipo_programa_id: 1,
     modalidad: 'Semipresencial',
+    lineas_investigacion: 'Gestión estratégica.\nInnovación y emprendimiento.\nFinanzas corporativas.\nResponsabilidad social empresarial.',
   },
   {
     id: 5,
@@ -110,6 +114,7 @@ export const mockProgramas: Programa[] = [
     facultad_id: 2,
     tipo_programa_id: 1,
     modalidad: 'Virtual',
+    lineas_investigacion: 'Marketing digital.\nComportamiento del consumidor.\nBranding y posicionamiento.\nAnalítica de mercados.',
   },
   {
     id: 6,
@@ -123,6 +128,7 @@ export const mockProgramas: Programa[] = [
     facultad_id: 3,
     tipo_programa_id: 3,
     modalidad: 'Presencial',
+    lineas_investigacion: 'Técnicas quirúrgicas innovadoras.\nMedicina basada en evidencia.\nSeguridad del paciente.\nGestión de servicios quirúrgicos.',
   },
   {
     id: 7,
@@ -136,6 +142,7 @@ export const mockProgramas: Programa[] = [
     facultad_id: 3,
     tipo_programa_id: 1,
     modalidad: 'Virtual',
+    lineas_investigacion: 'Epidemiología.\nPolíticas de salud.\nDeterminantes sociales de la salud.\nGestión de servicios de salud.',
   },
   {
     id: 8,
@@ -149,6 +156,7 @@ export const mockProgramas: Programa[] = [
     facultad_id: 3,
     tipo_programa_id: 4,
     modalidad: 'Semipresencial',
+    lineas_investigacion: 'Calidad en salud.\nAuditoría y control de gestión.\nGerencia hospitalaria.\nEconomía de la salud.',
   },
   {
     id: 9,
@@ -162,6 +170,7 @@ export const mockProgramas: Programa[] = [
     facultad_id: 4,
     tipo_programa_id: 1,
     modalidad: 'Semipresencial',
+    lineas_investigacion: 'Derecho societario.\nCompliance corporativo.\nPropiedad intelectual.\nResolución de conflictos empresariales.',
   },
   {
     id: 10,
@@ -175,6 +184,7 @@ export const mockProgramas: Programa[] = [
     facultad_id: 5,
     tipo_programa_id: 1,
     modalidad: 'Virtual',
+    lineas_investigacion: 'Innovación educativa.\nDidáctica universitaria.\nEvaluación por competencias.\nTecnología educativa.',
   },
 ];
 

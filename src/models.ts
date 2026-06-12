@@ -42,6 +42,7 @@ export interface Programa {
     facultad_id: number;
     tipo_programa_id: number;
     modalidad: string;
+    lineas_investigacion?: string | null;
 }
 
 // ======================

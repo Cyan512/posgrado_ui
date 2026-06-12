@@ -197,9 +197,18 @@ export function ProgramaTabs({ programa, tipoSlug, tipoNombre, facultad, cursos 
           </TabsContent>
 
           <TabsContent value="lineas" className="pt-8">
-            <p className="text-muted-foreground">
-            Próximamente.
-            </p>
+            {programa.lineas_investigacion ? (
+              <div>
+                <h2 className="mb-3 text-xl font-semibold">Líneas de Investigación</h2>
+                <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+                  {programa.lineas_investigacion.split('\n').map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <p className="text-muted-foreground">Próximamente.</p>
+            )}
           </TabsContent>
         </Tabs>
       </section>
