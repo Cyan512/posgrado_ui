@@ -1,8 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/src/components/ui/tabs';
-import { BreadcrumbNav } from '@/src/components/BreadcrumbNav';
+import { ProgramaHero } from '@/src/components/ProgramaHero';
 import { PresentacionTab } from '@/src/components/PresentacionTab';
 import { MallaCurricularTab } from '@/src/components/MallaCurricularTab';
 import { InversionBecasTab } from '@/src/components/InversionBecasTab';
@@ -35,81 +34,39 @@ export function ProgramaTabs({ programa, tipoSlug, tipoNombre, facultad, cursos 
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-black/90 via-black/80 to-primary/50">
-        {programa.imagen && (
-          <Image
-            src={programa.imagen}
-            alt={programa.nombre}
-            fill
-            className="object-cover opacity-20 scale-105"
-            sizes="100vw"
-            priority
-            unoptimized
-          />
-        )}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.03)_0%,transparent_60%)]" />
-        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
-        <div className="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8 py-20">
-          <BreadcrumbNav light items={[
-            { label: 'Inicio', href: '/' },
-            { label: tipoNombre, href: `/${tipoSlug}` },
-            { label: programa.nombre },
-          ]} />
-
-          <h1 className="font-heading text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl mt-6">
-            {programa.nombre}
-          </h1>
-
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/70">
-            <span className="flex items-center gap-1.5">
-              <span className="size-1.5 rounded-full bg-accent" />
-              {tipoNombre}
-            </span>
-            <span className="text-white/20">/</span>
-            <span className="flex items-center gap-1.5">
-              <span className="size-1.5 rounded-full bg-accent" />
-              {facultad?.nombre ?? 'Sin facultad'}
-            </span>
-            <span className="text-white/20">/</span>
-            <span>{programa.modalidad}</span>
-            {programa.convocatoria && (
-              <>
-                <span className="text-white/20">/</span>
-                <span className="text-xs font-bold tracking-widest uppercase text-accent">
-                  Convocatoria abierta
-                </span>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
+      <ProgramaHero
+        programa={programa}
+        tipoSlug={tipoSlug}
+        tipoNombre={tipoNombre}
+        facultad={facultad}
+      />
 
 
       <Tabs defaultValue="presentacion">
-        <div className="w-full border-b border-gray-200">
+        <div className="w-full">
           <div className="max-w-7xl mx-auto px-6">
-            <TabsList className="flex space-x-1 md:space-x-4 lg:space-x-8 overflow-x-auto scrollbar-none p-0 bg-transparent h-auto border-0">
+            <TabsList className="flex space-x-1 md:space-x-4 lg:space-x-8 overflow-x-auto scrollbar-none p-0 bg-transparent h-auto border-0  rounded-none border-b">
               <TabsTrigger
                 value="presentacion"
-                className="h-auto px-4  text-sm md:text-base font-medium text-gray-600 hover:text-gray-900 border-b-2 border-transparent data-[state=active]:border-b-primary data-[state=active]:text-primary bg-transparent transition-colors whitespace-nowrap rounded-none shadow-none after:hidden"
+                className="h-auto px-4  text-sm md:text-base font-medium text-gray-600 hover:text-gray-900 border-b-2 border-transparent data-[state=active]:border-b-primary data-[state=active]:text-primary bg-transparent transition-colors whitespace-nowrap rounded-none shadow-none after:hidden group-data-[variant=default]/tabs-list:data-active:shadow-none"
               >
                 Presentación
               </TabsTrigger>
               <TabsTrigger
                 value="malla"
-                className="h-auto px-4  text-sm md:text-base font-medium text-gray-600 hover:text-gray-900 border-b-2 border-transparent data-[state=active]:border-b-primary data-[state=active]:text-primary bg-transparent transition-colors whitespace-nowrap rounded-none shadow-none after:hidden"
+                className="h-auto px-4  text-sm md:text-base font-medium text-gray-600 hover:text-gray-900 border-b-2 border-transparent data-[state=active]:border-b-primary data-[state=active]:text-primary bg-transparent transition-colors whitespace-nowrap rounded-none shadow-none after:hidden group-data-[variant=default]/tabs-list:data-active:shadow-none"
               >
                 Malla Curricular
               </TabsTrigger>
               <TabsTrigger
                 value="inversion"
-                className="h-auto px-4 text-sm md:text-base font-medium text-gray-600 hover:text-gray-900 border-b-2 border-transparent data-[state=active]:border-b-primary data-[state=active]:text-primary bg-transparent transition-colors whitespace-nowrap rounded-none shadow-none after:hidden"
+                className="h-auto px-4 text-sm md:text-base font-medium text-gray-600 hover:text-gray-900 border-b-2 border-transparent data-[state=active]:border-b-primary data-[state=active]:text-primary bg-transparent transition-colors whitespace-nowrap rounded-none shadow-none after:hidden group-data-[variant=default]/tabs-list:data-active:shadow-none"
               >
                 Inversión y Becas
               </TabsTrigger>
               <TabsTrigger
                 value="lineas"
-                className="h-auto px-4  text-sm md:text-base font-medium text-gray-600 hover:text-gray-900 border-b-2 border-transparent data-[state=active]:border-b-primary data-[state=active]:text-primary bg-transparent transition-colors whitespace-nowrap rounded-none shadow-none after:hidden"
+                className="h-auto px-4  text-sm md:text-base font-medium text-gray-600 hover:text-gray-900 border-b-2 border-transparent data-[state=active]:border-b-primary data-[state=active]:text-primary bg-transparent transition-colors whitespace-nowrap rounded-none shadow-none after:hidden group-data-[variant=default]/tabs-list:data-active:shadow-none"
               >
                 Líneas de Investigación
               </TabsTrigger>
