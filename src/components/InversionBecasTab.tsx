@@ -54,7 +54,7 @@ export function InversionBecasTab({ cursos, modalidad }: Props) {
             {formatCurrency(inversionTotal)}
           </p>
         </div>
-        <div className="inline-flex items-center gap-1.5 bg-pink-500/20 text-pink-200 border border-pink-500/30 px-4 py-2 text-sm rounded-full">
+        <div className="inline-flex items-center gap-1.5 bg-pink-500/20 text-pink-200 border border-pink-500/30 px-4 py-2 text-sm">
           <CheckCircle2 className="w-4 h-4 text-pink-400" />
           <span className="font-medium">Valor Garantizado 2026</span>
         </div>
