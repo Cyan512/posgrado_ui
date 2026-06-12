@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { tipoProgramaService, programaService } from '@/src/services';
+import { tipoProgramaService, programaService, comunicadoService } from '@/src/services';
 
 export default async function Home() {
-  const [tipos, programas] = await Promise.all([
+  const [tipos, programas, recientes] = await Promise.all([
     tipoProgramaService.getAll(),
     programaService.getAll(),
+    comunicadoService.getRecientes(3),
   ]);
 
   const countByTipo = new Map<number, number>();
@@ -14,7 +15,7 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col flex-1">
-      <section className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-20">
+      <section className="mx-auto w-full max-w-6xl px-4 py-20">
         <div className="mb-16 text-center">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             Posgrado
@@ -53,6 +54,39 @@ export default async function Home() {
           })}
         </div>
       </section>
+
+      {recientes.length > 0 && (
+        <section className="mx-auto w-full max-w-6xl px-4 pb-20">
+          <div className="mb-8 flex items-center justify-between">
+            <h2 className="text-2xl font-bold tracking-tight">Últimos comunicados</h2>
+            <Link
+              href="/comunicados"
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              Ver todos
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            {recientes.map(c => (
+              <Link
+                key={c.id}
+                href={`/comunicados/${c.slug}`}
+                className="rounded-xl border bg-card p-5 transition hover:shadow-md"
+              >
+                <span className="inline-block rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                  {c.tipo}
+                </span>
+                <h3 className="mt-2 text-sm font-semibold leading-snug">{c.titulo}</h3>
+                <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
+                  {c.resumen}
+                </p>
+                <p className="mt-3 text-xs text-muted-foreground">{c.fecha_publicacion}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

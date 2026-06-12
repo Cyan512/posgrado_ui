@@ -1,0 +1,93 @@
+'use client';
+
+import { useState, useMemo } from 'react';
+import Link from 'next/link';
+import type { Comunicado } from '@/src/models';
+
+interface Props {
+  comunicados: Comunicado[];
+}
+
+export function ComunicadosList({ comunicados }: Props) {
+  const [busqueda, setBusqueda] = useState('');
+  const [tipoFiltro, setTipoFiltro] = useState('');
+
+  const tipos = useMemo(
+    () => [...new Set(comunicados.map(c => c.tipo))].sort(),
+    [comunicados]
+  );
+
+  const filtrados = useMemo(
+    () =>
+      comunicados.filter(c => {
+        if (busqueda && !c.titulo.toLowerCase().includes(busqueda.toLowerCase())) return false;
+        if (tipoFiltro && c.tipo !== tipoFiltro) return false;
+        return true;
+      }),
+    [comunicados, busqueda, tipoFiltro]
+  );
+
+  return (
+    <>
+      <div className="mb-8 flex flex-wrap gap-4">
+        <input
+          type="text"
+          placeholder="Buscar comunicado..."
+          value={busqueda}
+          onChange={e => setBusqueda(e.target.value)}
+          className="h-9 flex-1 rounded-lg border bg-background px-3 text-sm outline-none ring-0 transition focus:border-ring focus:ring-3 focus:ring-ring/20 min-w-[200px]"
+        />
+
+        <select
+          value={tipoFiltro}
+          onChange={e => setTipoFiltro(e.target.value)}
+          className="h-9 rounded-lg border bg-background px-3 text-sm outline-none ring-0 transition focus:border-ring focus:ring-3 focus:ring-ring/20"
+        >
+          <option value="">Todos los tipos</option>
+          {tipos.map(t => (
+            <option key={t} value={t}>{t}</option>
+          ))}
+        </select>
+      </div>
+
+      {filtrados.length === 0 ? (
+        <p className="py-12 text-center text-muted-foreground">
+          No se encontraron comunicados.
+        </p>
+      ) : (
+        <div className="space-y-4">
+          {filtrados.map(comunicado => (
+            <Link
+              key={comunicado.id}
+              href={`/comunicados/${comunicado.slug}`}
+              className="block rounded-xl border bg-card p-5 transition hover:shadow-md"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex-1">
+                  <h2 className="text-lg font-semibold leading-snug group-hover:text-primary">
+                    {comunicado.titulo}
+                  </h2>
+                  <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
+                    {comunicado.resumen}
+                  </p>
+                  <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
+                    <span>{comunicado.fecha_publicacion}</span>
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary">
+                      {comunicado.tipo}
+                    </span>
+                  </div>
+                </div>
+                {comunicado.imagen && (
+                  <div
+                    className="hidden h-16 w-24 shrink-0 rounded-lg bg-cover bg-center sm:block"
+                    style={{ backgroundImage: `url(${comunicado.imagen})` }}
+                  />
+                )}
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}

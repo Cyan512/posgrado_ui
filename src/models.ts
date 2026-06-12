@@ -58,3 +58,17 @@ export interface ProgramaCurso {
     programa_id: number;
     curso_id: number;
 }
+
+// ======================
+// COMUNICADO
+// ======================
+export interface Comunicado {
+    id: number;
+    titulo: string;
+    slug: string;
+    resumen: string;
+    contenido: string;
+    imagen?: string | null;
+    fecha_publicacion: string;
+    tipo: string;
+}
