@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Geist } from "next/font/google";
 import { cn } from "@/src/lib/utils";
+import { hankenGrotesk, sourceSans3 } from "@/src/assets/font";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
-  title: "Posgrado",
-  description: "Portal de Posgrado",
+  title: { default: "Posgrado", template: "%s | Posgrado" },
+  description: "Portal de Posgrado - Programas de maestría, doctorado y especialidades.",
+  openGraph: {
+    title: "Posgrado",
+    description: "Portal de Posgrado - Programas de maestría, doctorado y especialidades.",
+    siteName: "Posgrado",
+    locale: "es_PE",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -18,7 +24,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={cn("h-full antialiased", "font-sans", geist.variable)}
+      className={cn("h-full antialiased", "font-sans", hankenGrotesk.variable, sourceSans3.variable)}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

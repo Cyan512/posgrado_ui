@@ -4,6 +4,8 @@ import { tipoProgramaService, programaService, facultadService } from '@/src/ser
 import { ProgramaGrid } from '@/src/components/ProgramaGrid';
 import { BreadcrumbNav } from '@/src/components/BreadcrumbNav';
 
+export const revalidate = 3600;
+
 export async function generateMetadata({
   params,
 }: {
@@ -42,9 +44,11 @@ export default async function TipoPage({
 
   return (
     <div className="flex flex-col flex-1">
-      <section className="relative w-full bg-gradient-to-r from-black/85 via-black/75 to-primary/40 min-h-[40vh] flex items-center">
-        <div className="mx-auto w-full max-w-7xl px-4 md:px-6 lg:px-8">
-          <BreadcrumbNav items={[
+      <section className="relative w-full overflow-hidden bg-gradient-to-br from-black/90 via-black/80 to-primary/50 min-h-[40vh] flex items-center">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.03)_0%,transparent_60%)]" />
+        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+        <div className="relative mx-auto w-full max-w-7xl px-4 md:px-6 lg:px-8">
+          <BreadcrumbNav light items={[
             { label: 'Inicio', href: '/' },
             { label: tipo.nombre },
           ]} />

@@ -1,5 +1,3 @@
-'use client';
-
 import { Fragment } from 'react';
 import Link from 'next/link';
 import {
@@ -16,9 +14,9 @@ interface Crumb {
   href?: string;
 }
 
-export function BreadcrumbNav({ items }: { items: Crumb[] }) {
+export function BreadcrumbNav({ items, light }: { items: Crumb[]; light?: boolean }) {
   return (
-    <Breadcrumb>
+    <Breadcrumb className={light ? '[&_a]:text-white/70 [&_span]:text-white/70 [&_a:hover]:text-white [&_svg]:text-white/30' : ''}>
       <BreadcrumbList>
         {items.map((item, i) => (
           <Fragment key={i}>

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { tipoProgramaService, programaService, comunicadoService } from '@/src/services';
 import { HeroSection, TipoGridSection, ComunicadosRecientesSection } from '@/src/components/sections';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: 'Inicio | Posgrado',
 };

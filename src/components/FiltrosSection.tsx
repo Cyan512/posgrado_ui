@@ -1,6 +1,6 @@
 'use client';
 
-import { SearchIcon } from 'lucide-react';
+import { SearchIcon, FilterIcon } from 'lucide-react';
 
 interface FacultadOption {
   id: number;
@@ -18,8 +18,7 @@ interface Props {
   modalidades: string[];
 }
 
-const inputClasses = "h-9 flex-1 rounded-lg border bg-background px-3 text-sm outline-none ring-0 transition focus:border-ring focus:ring-3 focus:ring-ring/20 min-w-[200px]";
-const selectClasses = "h-9 rounded-lg border bg-background px-3 text-sm outline-none ring-0 transition focus:border-ring focus:ring-3 focus:ring-ring/20";
+const inputBase = "h-10 rounded-xl border bg-background px-4 text-sm outline-none ring-0 transition-all duration-200 focus:border-ring focus:ring-3 focus:ring-ring/20";
 
 export function FiltrosSection({
   busqueda,
@@ -32,35 +31,38 @@ export function FiltrosSection({
   modalidades,
 }: Props) {
   return (
-    <div className="mb-8 flex flex-wrap gap-4">
-      <div className="relative flex-1 min-w-[200px]">
-        <SearchIcon className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+    <div className="mb-10 flex flex-wrap gap-3">
+      <div className="relative flex-1 min-w-[220px]">
+        <SearchIcon className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <input
           type="text"
           placeholder="Buscar programa..."
           value={busqueda}
           onChange={e => onBusquedaChange(e.target.value)}
-          className={`${inputClasses} pl-8`}
+          className={`${inputBase} w-full pl-10`}
         />
       </div>
 
-      <select
-        value={facultadFiltro}
-        onChange={e => onFacultadChange(e.target.value)}
-        className={selectClasses}
-      >
-        <option value="">Todas las facultades</option>
-        {facultades.map(f => (
-          <option key={f.id} value={f.id}>
-            {f.nombre}
-          </option>
-        ))}
-      </select>
+      <div className="flex items-center gap-1.5">
+        <FilterIcon className="size-4 text-muted-foreground shrink-0" />
+        <select
+          value={facultadFiltro}
+          onChange={e => onFacultadChange(e.target.value)}
+          className={`${inputBase} min-w-[180px] cursor-pointer`}
+        >
+          <option value="">Todas las facultades</option>
+          {facultades.map(f => (
+            <option key={f.id} value={f.id}>
+              {f.nombre}
+            </option>
+          ))}
+        </select>
+      </div>
 
       <select
         value={modalidadFiltro}
         onChange={e => onModalidadChange(e.target.value)}
-        className={selectClasses}
+        className={`${inputBase} min-w-[160px] cursor-pointer`}
       >
         <option value="">Todas las modalidades</option>
         {modalidades.map(m => (
