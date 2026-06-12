@@ -6,34 +6,52 @@ interface Props {
 
 export function PresentacionTab({ programa }: Props) {
   return (
-    <div className="space-y-10">
+    <div className="max-w-4xl mx-auto space-y-8">
       {programa.objetivo_general && (
-        <div>
-          <h2 className="font-heading mb-3 text-xl font-semibold">Objetivo general</h2>
-          <p className="leading-relaxed text-muted-foreground">
+        <section className="group">
+          <div className="mb-4 pb-2 border-b-2 border-primary/20">
+            <h2 className="text-2xl font-semibold text-foreground tracking-tight font-heading">
+              Objetivo General
+            </h2>
+          </div>
+          <p className="text-muted-foreground leading-relaxed text-base font-light">
             {programa.objetivo_general}
           </p>
-        </div>
+        </section>
       )}
 
       {programa.objetivos_especificos && (
-        <div>
-          <h2 className="font-heading mb-3 text-xl font-semibold">Objetivos específicos</h2>
-          <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+        <section className="group">
+          <div className="mb-4 pb-2 border-b-2 border-primary/20">
+            <h2 className="text-2xl font-semibold text-foreground tracking-tight font-heading">
+              Objetivos Específicos
+            </h2>
+          </div>
+          <div className="space-y-3">
             {programa.objetivos_especificos.split('\n').map((item, i) => (
-              <li key={i}>{item}</li>
+              <div key={i} className="bg-linear-to-r from-primary/5 to-transparent border-l-2 border-primary pl-6 py-2 transition-all duration-200 hover:from-primary/10 hover:border-l-4">
+                <p className="text-muted-foreground leading-relaxed text-base font-light">
+                  {item}
+                </p>
+              </div>
             ))}
-          </ul>
-        </div>
+          </div>
+        </section>
       )}
 
       {programa.perfil_egresado && (
-        <div>
-          <h2 className="font-heading mb-3 text-xl font-semibold">Perfil del graduado</h2>
-          <p className="leading-relaxed text-muted-foreground">
-            {programa.perfil_egresado}
-          </p>
-        </div>
+        <section className="group">
+          <div className="mb-4 pb-2 border-b-2 border-primary/20">
+            <h2 className="text-2xl font-semibold text-foreground tracking-tight font-heading">
+              Perfil del Graduado
+            </h2>
+          </div>
+          <div className="bg-linear-to-r from-primary/5 to-transparent border-l-2 border-primary pl-6 py-4">
+            <p className="text-muted-foreground leading-relaxed text-base font-light">
+              {programa.perfil_egresado}
+            </p>
+          </div>
+        </section>
       )}
     </div>
   );

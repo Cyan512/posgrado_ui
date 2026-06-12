@@ -1,3 +1,5 @@
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";
+
 interface CursoConRelacion {
   nombre: string;
   creditos: number;
@@ -41,36 +43,54 @@ export function MallaCurricularTab({ cursos }: Props) {
   }
 
   return (
-    <>
+    <div className="max-w-4xl mx-auto space-y-8">
       {semestres.map(sem => (
-        <div key={sem} className="mb-8">
-          <h3 className="font-heading mb-3 text-base font-semibold">{sem} Semestre</h3>
-          <div className="overflow-hidden rounded-xl border shadow-sm">
-            <table className="w-full text-sm [&_tr:nth-child(even)]:bg-muted/50">
-              <thead className="bg-muted">
-                <tr>
-                  <th className="px-4 py-3 text-left font-medium">Curso</th>
-                  <th className="px-4 py-3 text-center font-medium">Créditos</th>
-                  <th className="px-4 py-3 text-center font-medium">Categoría</th>
-                  <th className="px-4 py-3 text-right font-medium">Costo</th>
-                </tr>
-              </thead>
-              <tbody>
-                {grouped[sem].map((curso, i) => (
-                  <tr key={i}>
-                    <td className="px-4 py-3">{curso.nombre}</td>
-                    <td className="px-4 py-3 text-center">{curso.creditos}</td>
-                    <td className="px-4 py-3 text-center">{curso.categoria}</td>
-                    <td className="px-4 py-3 text-right">
-                      S/ {curso.programaCurso.costo_cuota}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <section key={sem} className="group">
+          <div className="mb-4 pb-2 border-b-2 border-primary/20">
+            <h2 className="text-2xl font-semibold text-foreground tracking-tight font-heading capitalize">
+              {sem} Semestre
+            </h2>
           </div>
-        </div>
+          <div className="overflow-x-auto border border-border/40">
+            <Table>
+              <TableHeader>
+                <TableRow className="border-b border-border bg-primary/5 hover:bg-primary/5">
+                  <TableHead className="px-6 py-2 font-medium text-primary tracking-tight text-base normal-case">
+                    Nro.
+                  </TableHead>
+                  <TableHead className="px-6 py-2 font-medium text-primary tracking-tight text-base normal-case">
+                    Asignatura
+                  </TableHead>
+                  <TableHead className="px-6 py-2 font-medium text-primary tracking-tight text-base normal-case">
+                    Créditos
+                  </TableHead>
+                  <TableHead className="px-6 py-2 font-medium text-primary tracking-tight text-base normal-case">
+                    Categoría
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody className="divide-y divide-border/40">
+                {grouped[sem].map((curso, i) => (
+                  <TableRow key={i} className="transition-colors duration-150 hover:bg-primary/5 border-b-0">
+                    <TableCell className="px-6 py-4 text-muted-foreground font-light text-base">
+                      {String(i + 1)}
+                    </TableCell>
+                    <TableCell className="px-6 py-4 text-muted-foreground font-light text-base">
+                      {curso.nombre}
+                    </TableCell>
+                    <TableCell className="px-6 py-4 text-muted-foreground font-light text-base">
+                      {curso.creditos}
+                    </TableCell>
+                    <TableCell className="px-6 py-4 text-muted-foreground font-light text-base">
+                      {curso.categoria}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </section>
       ))}
-    </>
+    </div>
   );
 }

@@ -34,7 +34,7 @@ interface Props {
 export function ProgramaTabs({ programa, tipoSlug, tipoNombre, facultad, cursos }: Props) {
 
   return (
-    <div className="flex flex-col flex-1">
+    <>
       <section className="relative overflow-hidden bg-gradient-to-br from-black/90 via-black/80 to-primary/50">
         {programa.imagen && (
           <Image
@@ -84,17 +84,21 @@ export function ProgramaTabs({ programa, tipoSlug, tipoNombre, facultad, cursos 
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl flex-1 px-4 md:px-6 lg:px-8 py-16">
-        <div className="flex gap-8">
-          <div className="flex-1 min-w-0">
-            <Tabs defaultValue="presentacion" className="w-full">
-              <TabsList variant="line" className="w-full justify-start">
-                <TabsTrigger value="presentacion">Presentación</TabsTrigger>
-                <TabsTrigger value="malla">Malla Curricular</TabsTrigger>
-                <TabsTrigger value="inversion">Inversión</TabsTrigger>
-                <TabsTrigger value="lineas">Líneas de Investigación</TabsTrigger>
-              </TabsList>
 
+      <Tabs defaultValue="presentacion">
+        <div className="w-full border-b">
+          <div className="max-w-7xl mx-auto px-6">
+            <TabsList className="flex space-x-8 overflow-x-auto scrollbar-none p-0 bg-transparent">
+              <TabsTrigger value="presentacion" className="data-active:bg-transparent data-active:border-b-red-500">Presentación</TabsTrigger>
+              <TabsTrigger value="malla" className="data-active:bg-transparent data-active:border-b-red-500">Malla Curricular</TabsTrigger>
+              <TabsTrigger value="inversion" className="data-active:bg-transparent data-active:border-b-red-500">Inversión y Becas</TabsTrigger>
+              <TabsTrigger value="lineas" className="data-active:bg-transparent data-active:border-b-red-500">Líneas de Investigación</TabsTrigger>
+            </TabsList>
+          </div>
+        </div>
+        <main className="grow max-w-7xl mx-auto w-full px-6 py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+            <div className="lg:col-span-2">
               <TabsContent value="presentacion" className="pt-8">
                 <PresentacionTab programa={programa} />
               </TabsContent>
@@ -104,23 +108,24 @@ export function ProgramaTabs({ programa, tipoSlug, tipoNombre, facultad, cursos 
               </TabsContent>
 
               <TabsContent value="inversion" className="pt-8">
-                <InversionBecasTab cursos={cursos} />
+                <InversionBecasTab cursos={cursos} modalidad={programa.modalidad} />
               </TabsContent>
 
               <TabsContent value="lineas" className="pt-8">
                 <LineasInvestigacionTab programa={programa} />
               </TabsContent>
-            </Tabs>
+            </div>
+            <aside className="lg:col-span-1">
+              <InfoSidebar
+                tipoNombre={tipoNombre}
+                facultad={facultad}
+                modalidad={programa.modalidad}
+                convocatoria={programa.convocatoria}
+              />
+            </aside>
           </div>
-
-          <InfoSidebar
-            tipoNombre={tipoNombre}
-            facultad={facultad}
-            modalidad={programa.modalidad}
-            convocatoria={programa.convocatoria}
-          />
-        </div>
-      </section>
-    </div>
+        </main>
+      </Tabs>
+    </>
   );
 }
