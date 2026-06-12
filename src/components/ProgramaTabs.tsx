@@ -6,6 +6,7 @@ import { PresentacionTab } from '@/src/components/PresentacionTab';
 import { MallaCurricularTab } from '@/src/components/MallaCurricularTab';
 import { InversionBecasTab } from '@/src/components/InversionBecasTab';
 import { LineasInvestigacionTab } from '@/src/components/LineasInvestigacionTab';
+import { InfoSidebar } from '@/src/components/InfoSidebar';
 import type { Programa, Facultad } from '@/src/models';
 
 interface CursoConRelacion {
@@ -70,30 +71,41 @@ export function ProgramaTabs({ programa, tipoSlug, tipoNombre, facultad, cursos 
       </section>
 
       <section className="mx-auto w-full max-w-7xl flex-1 px-4 md:px-6 lg:px-8 py-16">
-        <Tabs defaultValue="presentacion" className="w-full">
-          <TabsList variant="line" className="w-full justify-start">
-            <TabsTrigger value="presentacion">Presentación</TabsTrigger>
-            <TabsTrigger value="malla">Malla Curricular</TabsTrigger>
-            <TabsTrigger value="inversion">Inversión</TabsTrigger>
-            <TabsTrigger value="lineas">Líneas de Investigación</TabsTrigger>
-          </TabsList>
+        <div className="flex gap-8">
+          <div className="flex-1 min-w-0">
+            <Tabs defaultValue="presentacion" className="w-full">
+              <TabsList variant="line" className="w-full justify-start">
+                <TabsTrigger value="presentacion">Presentación</TabsTrigger>
+                <TabsTrigger value="malla">Malla Curricular</TabsTrigger>
+                <TabsTrigger value="inversion">Inversión</TabsTrigger>
+                <TabsTrigger value="lineas">Líneas de Investigación</TabsTrigger>
+              </TabsList>
 
-          <TabsContent value="presentacion" className="pt-8">
-            <PresentacionTab programa={programa} />
-          </TabsContent>
+              <TabsContent value="presentacion" className="pt-8">
+                <PresentacionTab programa={programa} />
+              </TabsContent>
 
-          <TabsContent value="malla" className="pt-8">
-            <MallaCurricularTab cursos={cursos} />
-          </TabsContent>
+              <TabsContent value="malla" className="pt-8">
+                <MallaCurricularTab cursos={cursos} />
+              </TabsContent>
 
-          <TabsContent value="inversion" className="pt-8">
-            <InversionBecasTab cursos={cursos} />
-          </TabsContent>
+              <TabsContent value="inversion" className="pt-8">
+                <InversionBecasTab cursos={cursos} />
+              </TabsContent>
 
-          <TabsContent value="lineas" className="pt-8">
-            <LineasInvestigacionTab programa={programa} />
-          </TabsContent>
-        </Tabs>
+              <TabsContent value="lineas" className="pt-8">
+                <LineasInvestigacionTab programa={programa} />
+              </TabsContent>
+            </Tabs>
+          </div>
+
+          <InfoSidebar
+            tipoNombre={tipoNombre}
+            facultad={facultad}
+            modalidad={programa.modalidad}
+            convocatoria={programa.convocatoria}
+          />
+        </div>
       </section>
     </div>
   );
