@@ -50,7 +50,7 @@ export const mockProgramas: Programa[] = [
     id: 1,
     nombre: 'Maestría en Ingeniería de Software',
     slug: 'maestria-ingenieria-software',
-    imagen: '/images/maestria-software.jpg',
+    imagen: '/gorras.webp',
     convocatoria: true,
     objetivo_general: 'Formar profesionales capaces de liderar proyectos de desarrollo de software con estándares internacionales de calidad.',
     objetivos_especificos: 'Diseñar arquitecturas de software escalables.\nAplicar metodologías ágiles en la gestión de proyectos.\nImplementar soluciones basadas en inteligencia artificial.',
